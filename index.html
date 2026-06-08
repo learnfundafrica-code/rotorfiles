@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="RotorFiles Foundation - Free transformative books and wisdom for global empowerment">
+    <title>RotorFiles Foundation - Free Wisdom for Humanity</title>
+    <link rel="icon" type="image/png" href="https://i.postimg.cc/XqKLKSQV/rotorfiles-logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #1a1f36;
+            --secondary: #2d3748;
+            --accent: #d4af37;
+            --accent-light: #f7e8c3;
+            --text: #f8f9fa;
+            --text-light: #a0aec0;
+            --white: #ffffff;
+            --dark: #0f1419;
+            --success: #48bb78;
+            --transition: all 0.3s ease;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            --radius: 12px;
+        }
+        [data-theme="light"] {
+            --primary: #ffffff;
+            --secondary: #f8f9fa;
+            --accent: #d4af37;
+            --text: #2d3748;
+            --text-light: #4a5568;
+            --dark: #e2e8f0;
+        }
+        body { font-family: 'Poppins', sans-serif; background: var(--primary); color: var(--text); transition: var(--transition); }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+        .section-header { text-align: center; margin-bottom: 3rem; }
+        .section-badge { display: inline-block; background: rgba(212,175,55,0.2); color: var(--accent); padding: 0.5rem 1.2rem; border-radius: 50px; font-size: 0.85rem; margin-bottom: 1rem; }
+        .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1.8rem; border-radius: var(--radius); font-weight: 500; text-decoration: none; transition: var(--transition); cursor: pointer; border: none; }
+        .btn-primary { background: var(--accent); color: var(--dark); }
+        .btn-secondary { background: transparent; color: var(--text); border: 2px solid var(--accent); }
+        .header { position: fixed; top: 0; left: 0; width: 100%; background: rgba(26,31,54,0.95); backdrop-filter: blur(10px); z-index: 1000; padding: 1rem 0; }
+        [data-theme="light"] .header { background: rgba(255,255,255,0.95); }
+        .nav { display: flex; align-items: center; justify-content: space-between; }
+        .logo { display: flex; align-items: center; text-decoration: none; gap: 1rem; }
+        .logo-img { width: 60px; height: 60px; border-radius: 15px; object-fit: cover; }
+        .logo-text h1 { font-size: 1.5rem; color: var(--white); }
+        .logo-text p { font-size: 0.65rem; letter-spacing: 2px; color: var(--accent); }
+        .nav-links { display: flex; list-style: none; gap: 2rem; }
+        .nav-link { color: var(--text); text-decoration: none; font-weight: 500; }
+        .nav-link:hover { color: var(--accent); }
+        .toggle-btn { background: transparent; border: 2px solid var(--accent); color: var(--accent); width: 40px; height: 40px; border-radius: 50%; cursor: pointer; }
+        .mobile-toggle { display: none; background: none; border: none; color: var(--text); font-size: 1.5rem; cursor: pointer; }
+        .hero-slideshow { position: relative; height: 90vh; overflow: hidden; }
+        .slide { position: absolute; width: 100%; height: 100%; background-size: cover; background-position: center; opacity: 0; transition: opacity 1s ease; display: flex; align-items: center; }
+        .slide.active { opacity: 1; }
+        .slide::before { content: ''; position: absolute; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(0,0,0,0.7), rgba(0,0,0,0.5)); }
+        .slide-content { position: relative; z-index: 2; max-width: 700px; color: white; padding: 2rem; }
+        .slide-content h2 { font-size: 3.5rem; }
+        .slide-arrow { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.5); color: white; border: none; width: 50px; height: 50px; border-radius: 50%; cursor: pointer; font-size: 1.5rem; }
+        .slide-arrow.prev { left: 2rem; }
+        .slide-arrow.next { right: 2rem; }
+        .books-section { padding: 6rem 0; background: var(--secondary); }
+        .books-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 2rem; }
+        .book-card { background: var(--primary); border-radius: var(--radius); overflow: hidden; transition: var(--transition); box-shadow: var(--shadow); }
+        .book-card:hover { transform: translateY(-10px); }
+        .book-cover { height: 200px; display: flex; align-items: center; justify-content: center; font-size: 5rem; background: linear-gradient(135deg, var(--accent), var(--accent-light)); }
+        .book-content { padding: 1.5rem; }
+        .book-title { font-size: 1.3rem; color: var(--white); }
+        .book-author { color: var(--accent); font-size: 0.9rem; margin: 0.5rem 0; }
+        .book-description { color: var(--text-light); margin-bottom: 1rem; font-size: 0.9rem; }
+        .pagination { display: flex; justify-content: center; gap: 0.5rem; margin-top: 3rem; }
+        .page-btn { background: var(--primary); border: 1px solid var(--accent); color: var(--text); padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; }
+        .page-btn.active, .page-btn:hover { background: var(--accent); color: var(--dark); }
+        .about-section { padding: 6rem 0; }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+        .footer { background: var(--dark); padding: 4rem 0 2rem; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+        .footer-column h4 { color: var(--accent); margin-bottom: 1.5rem; }
+        .footer-column a, .footer-column p { color: var(--text-light); text-decoration: none; }
+        .copy-btn { background: transparent; border: 1px solid var(--accent); color: var(--accent); padding: 0.2rem 0.6rem; border-radius: 4px; cursor: pointer; margin-left: 0.5rem; }
+        .reader-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); display: none; align-items: center; justify-content: center; z-index: 2000; }
+        .reader-modal.active { display: flex; }
+        .reader-content { background: var(--primary); width: 90%; max-width: 900px; height: 85vh; border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+        .reader-header { padding: 1rem 2rem; background: var(--secondary); display: flex; justify-content: space-between; align-items: center; }
+        .reader-body { flex: 1; overflow-y: auto; padding: 2rem; }
+        .toast { position: fixed; bottom: 2rem; right: 2rem; background: var(--success); color: white; padding: 1rem 1.5rem; border-radius: var(--radius); transform: translateY(100px); opacity: 0; transition: var(--transition); z-index: 3000; }
+        .toast.active { transform: translateY(0); opacity: 1; }
+        .book-search { text-align: center; margin-bottom: 2rem; }
+        #searchInput { width: 80%; max-width: 500px; padding: 12px 20px; border-radius: 8px; background: var(--primary); color: var(--text); border: 1px solid var(--accent); }
+        .category-btn { padding: 8px 18px; margin: 5px; border-radius: 25px; background: var(--primary); color: var(--text); cursor: pointer; border: 1px solid var(--accent); }
+        .category-btn.active, .category-btn:hover { background: var(--accent); color: var(--dark); }
+        @media (max-width: 768px) { .nav-links { position: fixed; top: 80px; left: 0; width: 100%; background: var(--primary); flex-direction: column; padding: 2rem; transform: translateY(-150%); transition: var(--transition); } .nav-links.active { transform: translateY(0); } .mobile-toggle { display: block; } .about-grid { grid-template-columns: 1fr; } .slide-content h2 { font-size: 2rem; } }
+    </style>
+</head>
+<body>
+    <header class="header"><div class="container"><nav class="nav"><a href="#home" class="logo"><img src="https://i.postimg.cc/1tVwCzJf/logo-png.jpg" alt="RotorFiles" class="logo-img"><div class="logo-text"><h1>RotorFiles Foundation</h1><p>FREE WISDOM FOR ALL</p></div></a><ul class="nav-links"><li><a href="#home" class="nav-link">Home</a></li><li><a href="#books" class="nav-link">Library</a></li><li><a href="#about" class="nav-link">About</a></li><li><a href="#footer" class="nav-link">Support</a></li></ul><button class="toggle-btn theme-btn"><i class="fas fa-moon"></i></button><button class="mobile-toggle">☰</button></nav></div></header>
+
+    <section class="hero-slideshow" id="home">
+        <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=1600');"><div class="slide-content"><span class="section-badge">📚 FREE KNOWLEDGE FOR ALL</span><h2>Books That Transform Lives</h2><p>Access life-changing books completely free. No barriers. No costs.</p><a href="#books" class="btn btn-primary">Start Reading</a></div></div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1600');"><div class="slide-content"><span class="section-badge">❤️ PHILANTHROPIC MISSION</span><h2>Wisdom Without Walls</h2><p>Knowledge should never be locked behind paywalls.</p><a href="#about" class="btn btn-secondary">Our Mission</a></div></div>
+        <button class="slide-arrow prev" onclick="changeSlide(-1)">❮</button>
+        <button class="slide-arrow next" onclick="changeSlide(1)">❯</button>
+        <div class="slideshow-controls" id="slideDots" style="position:absolute; bottom:2rem; left:0; right:0; display:flex; justify-content:center; gap:1rem;"></div>
+    </section>
+
+    <section class="books-section" id="books"><div class="container"><div class="section-header"><span class="section-badge">📖 FREE DIGITAL LIBRARY</span><h2>Transformative Books</h2><p>Curated wisdom for growth and success</p></div>
+    <div class="book-search"><input type="text" id="searchInput" placeholder="🔍 Search books..."></div>
+    <div class="book-categories" style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-bottom:2rem;"><button class="category-btn active" data-category="all">All</button><button class="category-btn" data-category="wisdom">Wisdom</button><button class="category-btn" data-category="power">Power</button><button class="category-btn" data-category="money">Money</button><button class="category-btn" data-category="love">Love</button><button class="category-btn" data-category="self-help">Self Help</button></div>
+    <div class="books-grid" id="booksGrid"></div><div class="pagination" id="pagination"></div></div></section>
+
+    <section class="about-section" id="about"><div class="container about-grid"><div><span class="section-badge">🌍 PHILANTHROPIC ORGANIZATION</span><h2>RotorFiles Foundation</h2><h3 style="color:var(--accent); margin:1rem 0;">Free Knowledge. Global Impact.</h3><p>We believe knowledge is a fundamental right, not a luxury. Our foundation provides free access to life-changing books worldwide.</p><div style="background:rgba(212,175,55,0.1); padding:1.5rem; border-radius:var(--radius); margin:1.5rem 0;"><h4 style="color:var(--accent);">🎯 Our Mission</h4><p>Empower every person with free access to transformative knowledge.</p></div></div><div><img src="https://i.postimg.cc/wj1GPr1h/Rotor-Files-Library-look.png" alt="Library" style="width:100%; border-radius:24px;"></div></div></section>
+
+    <footer class="footer" id="footer"><div class="container"><div class="footer-grid"><div><img src="https://i.postimg.cc/1tVwCzJf/logo-png.jpg" style="width:60px; border-radius:15px;"><h3 style="color:var(--accent);">RotorFiles Foundation</h3><p>Free Wisdom for Humanity</p></div><div><h4>💝 Support Free Knowledge</h4><p>TCB Bank: 172209015755 <button class="copy-btn" data-copy="172209015755">Copy</button></p><p>Mobile: +255 650 222 824 <button class="copy-btn" data-copy="+255650222824">Copy</button></p><button class="btn btn-primary" onclick="shareWebsite()">Share This Resource</button></div><div><h4>📞 Connect</h4><p><i class="fas fa-envelope"></i> foundation@rotorfiles.org</p><p><i class="fab fa-whatsapp"></i> +255 610 222 824</p></div></div><div style="text-align:center; margin-top:2rem;"><p>© 2025 RotorFiles Foundation — Free Knowledge for All</p></div></div></footer>
+
+    <div class="reader-modal" id="readerModal"><div class="reader-content"><div class="reader-header"><h3 id="readerTitle">Book Title</h3><button class="btn btn-secondary" onclick="closeReader()">Close</button></div><div class="reader-body" id="readerBody"></div></div></div>
+    <div class="toast" id="toast">✓ Copied!</div>
+
+    <script>
+        // ============================================
+        // 📚 BOOKS DATABASE - ADD YOUR BOOKS HERE 📚
+        // ============================================
+        // INSTRUCTIONS: Copy the template below and paste it inside the array
+        // Make sure to add a comma after each book except the last one!
+        //
+        // TEMPLATE (copy this and change the values):
+        // { id:7, title:"Your Book Title", author:"Author Name", desc:"Short description of the book", cover:"📖", category:"wisdom", content:"<h2>Chapter 1</h2><p>Your full book text here...</p>" }
+        //
+        // VALID CATEGORIES: "wisdom", "power", "money", "love", "self-help"
+        // ============================================
+
+        const allBooks = [
+            // 👇 ADD YOUR NEW BOOKS BELOW THIS LINE 👇
+            
+            { id:1, title:"Your Life as a Car But Meant to Fly", author:"RotorFiles Editors", desc:"A profound exploration of life's journey and spiritual progression.", cover:"🚗", category:"wisdom", content:"<h2>Introduction</h2><p>Life is often compared to a journey, but what if you were designed to soar? This book explores human potential and spiritual growth.</p><p>Free access provided by RotorFiles Foundation.</p>" },
+            
+            { id:2, title:"RACE TRACKS", author:"RotorFiles Editors", desc:"Apply the laws of racing to win at life.", cover:"🏁", category:"self-help", content:"<h2>The Monza Principle</h2><p>Speed with control leads to victory. Learn how to navigate life's corners with precision and grace.</p>" },
+            
+            { id:3, title:"HEATHENICAL LOVE", author:"RotorFiles Editors", desc:"Breaking free from disbelief into transformative love.", cover:"💪", category:"love", content:"<h2>True Love</h2><p>Love as a transformative force that breaks all barriers and heals all wounds.</p>" },
+            
+            { id:4, title:"Think and Grow Rich", author:"Napoleon Hill", desc:"13 steps to riches and mind power.", cover:"💰", category:"money", content:"<h2>The Power of Desire</h2><p>The starting point of all achievement is desire. Keep this constantly in mind.</p>" },
+            
+            { id:5, title:"The 48 Laws of Power", author:"Robert Greene", desc:"Master power dynamics and human behavior.", cover:"👑", category:"power", content:"<h2>Law 1: Never Outshine the Master</h2><p>Always make those above you feel superior. In your desire to impress, do not go too far.</p>" },
+            
+            { id:6, title:"Atomic Habits", author:"James Clear", desc:"Tiny changes, remarkable results.", cover:"⚡", category:"self-help", content:"<h2>The 1% Rule</h2><p>Small habits compound into extraordinary results. Improve by just 1% each day.</p>" },
+            
+            // 👆 ADD YOUR NEW BOOKS ABOVE THIS LINE 👆
+            // Make sure to add a comma after each book except the last one!
+        ];
+
+        // ============================================
+        // DO NOT EDIT BELOW THIS LINE (unless you know what you're doing)
+        // ============================================
+        
+        let currentPage = 1, currentFilter = "all", currentSearch = "";
+        const booksPerPage = 6;
+
+        function renderBooks() {
+            let filtered = allBooks.filter(b => (currentFilter === "all" || b.category === currentFilter) && (b.title.toLowerCase().includes(currentSearch) || b.author.toLowerCase().includes(currentSearch)));
+            const totalPages = Math.ceil(filtered.length / booksPerPage);
+            const start = (currentPage-1)*booksPerPage;
+            const pageBooks = filtered.slice(start, start+booksPerPage);
+            const grid = document.getElementById("booksGrid");
+            if(pageBooks.length===0){ grid.innerHTML="<p style='text-align:center;'>No books found.</p>"; document.getElementById("pagination").innerHTML=""; return; }
+            grid.innerHTML = pageBooks.map(b => `<div class="book-card"><div class="book-cover">${b.cover}</div><div class="book-content"><h3 class="book-title">${b.title}</h3><p class="book-author">${b.author}</p><p class="book-description">${b.desc}</p><button class="btn btn-primary" onclick='openBook(${b.id})'><i class="fas fa-eye"></i> Read Free</button></div></div>`).join("");
+            let pagesHtml = `<button class="page-btn" onclick="changePage(${currentPage-1})" ${currentPage===1?"disabled":""}>‹</button>`;
+            for(let i=1;i<=Math.min(totalPages,5);i++) pagesHtml += `<button class="page-btn ${i===currentPage?'active':''}" onclick="changePage(${i})">${i}</button>`;
+            if(totalPages>5) pagesHtml += `<span>...</span><button class="page-btn" onclick="changePage(${totalPages})">${totalPages}</button>`;
+            pagesHtml += `<button class="page-btn" onclick="changePage(${currentPage+1})" ${currentPage===totalPages?"disabled":""}>›</button>`;
+            document.getElementById("pagination").innerHTML = pagesHtml;
+        }
+        
+        function changePage(p){ if(p<1)return; currentPage=p; renderBooks(); document.getElementById("books").scrollIntoView({behavior:"smooth"}); }
+        
+        function openBook(id){ const book=allBooks.find(b=>b.id===id); if(!book)return; document.getElementById("readerTitle").innerText=book.title; document.getElementById("readerBody").innerHTML=book.content||`<h2>${book.title}</h2><p>Free access to this book is available.</p>`; document.getElementById("readerModal").classList.add("active"); document.body.style.overflow="hidden"; }
+        
+        function closeReader(){ document.getElementById("readerModal").classList.remove("active"); document.body.style.overflow="auto"; }
+        
+        function shareWebsite(){ if(navigator.share) navigator.share({title:"RotorFiles Foundation",url:window.location.href}); else navigator.clipboard.writeText(window.location.href).then(()=>showToast("Link copied!")); }
+        
+        function showToast(msg){ const t=document.getElementById("toast"); t.innerText=msg; t.classList.add("active"); setTimeout(()=>t.classList.remove("active"),3000); }
+        
+        document.getElementById("searchInput").addEventListener("input",e=>{ currentSearch=e.target.value.toLowerCase(); currentPage=1; renderBooks(); });
+        
+        document.querySelectorAll(".category-btn").forEach(btn=>{ btn.addEventListener("click",()=>{ document.querySelectorAll(".category-btn").forEach(b=>b.classList.remove("active")); btn.classList.add("active"); currentFilter=btn.dataset.category; currentPage=1; renderBooks(); }); });
+        
+        document.querySelectorAll(".copy-btn").forEach(btn=>{ btn.addEventListener("click",()=>{ navigator.clipboard.writeText(btn.dataset.copy); showToast("Copied!"); }); });
+        
+        let slideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        function showSlide(n){ slideIndex = (n + slides.length) % slides.length; slides.forEach((s,i)=>s.classList.toggle('active',i===slideIndex)); document.querySelectorAll('.slide-dot').forEach((d,i)=>d.classList.toggle('active',i===slideIndex)); }
+        function changeSlide(d){ showSlide(slideIndex + d); }
+        function initSlideshow(){ const dotsDiv = document.getElementById('slideDots'); dotsDiv.innerHTML = slides.map((_,i)=>`<div class="slide-dot" style="width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,0.5);cursor:pointer;${i===0?'background:var(--accent);width:30px;border-radius:10px;':''}" onclick="showSlide(${i})"></div>`).join(''); setInterval(()=>{ changeSlide(1); }, 6000); }
+        
+        function initTheme(){ const saved=localStorage.getItem("theme")||"dark"; document.documentElement.setAttribute("data-theme",saved); document.querySelector(".theme-btn i").className=saved==="dark"?"fas fa-moon":"fas fa-sun"; document.querySelector(".theme-btn").addEventListener("click",()=>{ const curr=document.documentElement.getAttribute("data-theme"); const next=curr==="dark"?"light":"dark"; document.documentElement.setAttribute("data-theme",next); localStorage.setItem("theme",next); document.querySelector(".theme-btn i").className=next==="dark"?"fas fa-moon":"fas fa-sun"; }); }
+        
+        function initMobile(){ document.querySelector(".mobile-toggle").addEventListener("click",()=>{ document.querySelector(".nav-links").classList.toggle("active"); }); }
+        
+        document.addEventListener("DOMContentLoaded",()=>{ initTheme(); initMobile(); renderBooks(); initSlideshow(); });
+        
+        window.openBook=openBook; window.closeReader=closeReader; window.changePage=changePage; window.showSlide=showSlide; window.changeSlide=changeSlide; window.shareWebsite=shareWebsite;
+    </script>
+</body>
+</html>
